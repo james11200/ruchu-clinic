@@ -11,7 +11,7 @@
 | 首頁識別 | Logo、情境美照 | `#logo` 頁首、選單、開場與頁尾共用第一張標誌。 `#hero` 圖片可左右滑動、按鈕或方向鍵切換 |
 | 認識診所 | 診所成立宗旨、診所意境照 | `#about` 摘要與全文，`#space` 空間相簿 |
 | 了解專業 | 醫師簡介、儀器介紹、診所證書 | `#doctors`、`#devices`、`#certificates` 可獨立展開，沿導覽進入時自動展開目的區 |
-| 看案例與訪談 | 治療案例、KOL 美麗如初見證 | `#cases`、`#stories` 各自開啟獨立的圖文集，依清單順序翻頁 |
+| 看案例與訪談 | 治療案例、KOL 美麗如初見證 | `#cases` 直接顯示橫向照片圖庫，`#stories` 保留獨立的見證閱讀入口 |
 | 閱讀與提問 | 微整衛教文章 | `#journal` 依序列出文章，開啟後可連續閱讀 |
 | 前往與預約 | 地址和交通、Ａ棟、官方外部連結 | `#visit` 顯示位置與交通細節，`#links` 列出官方管道，預約視窗使用第一筆連結 |
 
@@ -29,6 +29,10 @@
 | 子代理三，圖文閱讀 | [reader.js](../site/reader.js)、[樣式](../site/reader.css) | `window.openReader({ label, english, items, index })` 顯示照片、純文字或圖文，處理翻頁、長文與關閉後的焦點 |
 | 主代理，網站與整合 | [HTML](../site/index.html)、[CSS](../site/style.css)、[互動](../site/main.js)、[預覽內容](../site/editorial.js)、[預覽伺服器](../scripts/preview.mjs)、[介面測試](../tests/ui.mjs) | 保持版面一致，連接正式與預覽內容，驗證原始素材目錄不在伺服器公開範圍 |
 
+### 治療案例圖庫更新
+
+三位子代理分別開發 [橫向滑動與按鈕](../site/case-gallery.js)、[大圖與兩倍縮放](../site/reader.js)、[手勢與焦點測試](../tests/ui.mjs)。主代理整合版面、導覽與素材清單。照片使用 `gallery: true` 開啟放大檢視，文章、純文字案例及其他相簿維持原有閱讀方式。
+
 ## 資料流與邊界
 
 ```text
@@ -37,7 +41,8 @@
            site/materials.js  +  site/media/
                          ↓
         site/index.html → main.js → 12 個區塊
-                            ├── reader.js → 圖文與相簿
+                            ├── case-gallery.js → 案例照片滑動與頁碼
+                            ├── reader.js → 圖文、相簿與案例放大
                             └── consultation.js → 複製文字或開啟官方連結
 ```
 

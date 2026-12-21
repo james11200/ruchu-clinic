@@ -35,6 +35,91 @@ async function openPage(width, height, hash = '') {
   return page;
 }
 
+async function swipeLeft(page, target) {
+  const cdp = await page.context().newCDPSession(page);
+  const { x, y, width, height } = await target.boundingBox();
+  try {
+    for (const fraction of [.85, .7, .5, .3, .15]) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: fraction === .85 ? 'touchStart' : 'touchMove',
+        touchPoints: [{ x: x + width * fraction, y: y + height / 2 }]
+      });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally {
+    await cdp.detach();
+  }
+}
+
+async function checkCases(page, mobile) {
+  const track = page.locator('#cases .case-track');
+  const photos = track.locator('button.case-photo[data-read="cases"]');
+  const prev = page.locator('.case-prev');
+  const next = page.locator('.case-next');
+  const reader = page.locator('.reader-modal[open]');
+  assert.equal(await photos.locator('img').count(), 5);
+  assert.ok(await prev.isDisabled());
+  assert.ok(await next.isEnabled());
+  await track.evaluate(el => el.scrollIntoView({ block: 'center' }));
+
+  // Keep the drag within one photo so a stray click would open the dialog.
+  if (mobile) {
+    await track.evaluate(el => {
+      el.addEventListener('scrollend', () => { window.swipeDone = true; }, { once: true });
+    });
+    await swipeLeft(page, photos.first());
+    await page.waitForFunction(() => window.swipeDone);
+  } else {
+    const { x, y, width, height } = await photos.first().boundingBox();
+    await page.mouse.move(x + width * .9, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width * .1, y + height / 2, { steps: 8 });
+    await page.mouse.up();
+  }
+  await page.waitForFunction(() => document.querySelector('.case-track').scrollLeft > 20);
+  assert.equal(await reader.isVisible(), false);
+
+  // A native fling can skip several photos. Start the zoom check one step from the end.
+  for (let step = 0; step < 5; step++) {
+    if (await track.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft < 2)) break;
+    const left = await track.evaluate(el => el.scrollLeft);
+    await next.click();
+    await page.waitForFunction(x => document.querySelector('.case-track').scrollLeft > x, left);
+  }
+  await page.waitForSelector('.case-next:disabled');
+  assert.ok(await track.evaluate(el => el.scrollWidth - el.clientWidth - el.scrollLeft < 2));
+  await prev.click();
+  await page.waitForSelector('.case-next:enabled');
+  const selected = photos.nth(3);
+  const src = index => photos.nth(index).locator('img').evaluate(img => img.src);
+  if (mobile) await selected.tap();
+  else await selected.click();
+  const image = reader.locator('.reader-image');
+  const zoom = reader.locator('.reader-zoom');
+  await image.evaluate(img => img.decode());
+  assert.equal(await image.evaluate(img => img.src), await src(3));
+  const before = await image.boundingBox();
+  await zoom.click();
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'true');
+  assert.ok((await image.boundingBox()).width > before.width);
+  if (mobile) {
+    const media = reader.locator('.reader-media');
+    const start = await media.evaluate(el => el.scrollLeft);
+    await swipeLeft(page, media);
+    await page.waitForFunction(left => document.querySelector('.reader-media').scrollLeft > left + 15, start);
+    assert.equal(await image.evaluate(img => img.src), await src(3));
+  }
+  await zoom.click();
+  assert.equal(await zoom.getAttribute('aria-pressed'), 'false');
+  if (mobile) await swipeLeft(page, image);
+  else await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(url => document.querySelector('.reader-image')?.src === url, await src(4));
+  await image.evaluate(img => img.decode());
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.case-photo:focus');
+  assert.ok(await selected.evaluate(el => el === document.activeElement));
+}
+
 async function checkPreview(width, height) {
   const page = await openPage(width, height);
   const one = selector => page.locator(selector).first();
@@ -78,6 +163,7 @@ async function checkPreview(width, height) {
     }
     await esc();
   }
+  if (width === 1440 || width === 390) await checkCases(page, width === 390);
   await click('.mast .book');
   assert.equal(await one('.consult-link').isVisible(), false);
   await click('.consult-options input');
@@ -124,6 +210,8 @@ async function checkImport() {
   assert.equal(await page.locator('.care-photo .portrait').getAttribute('alt'), folders.doctors);
   assert.equal(await page.locator('h1').innerText(), folders.hero);
   assert.equal(await page.locator('.controls').isVisible(), false);
+  assert.equal(await page.locator('#cases .case-photo img').count(), 1);
+  assert.equal(await page.locator('#cases .case-controls').isVisible(), false);
   assert.equal(await page.locator('#doctors-body').isVisible(), true);
   for (const id of ['devices','certificates']) await page.locator('#' + id + ' .chapter').click();
   for (const id of ['about','space','doctors','devices','certificates','cases','stories','journal','visit']) {

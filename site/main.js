@@ -110,6 +110,8 @@
     start = null;
   }, { passive: true });
 
+  const casePhotos = content('cases').filter(item => item.image);
+  const caseTexts = data.cases.filter(item => !item.image);
   const topics = {
     about: ['品牌理念', 'About Ruchu'],
     space: ['診所空間', 'Our Space'],
@@ -117,6 +119,8 @@
     devices: ['儀器介紹', 'Technology'],
     certificates: ['診所證書', 'Credentials'],
     cases: ['治療案例', 'Cases'],
+    caseTexts: ['治療案例', 'Cases'],
+    guide: ['閱讀指南', 'Guide'],
     stories: ['美麗如初見證', 'Stories'],
     journal: ['衛教專欄', 'Journal'],
     visit: ['地址與交通', 'Visit']
@@ -134,7 +138,8 @@
     const id = trigger.dataset.read;
     const [label, english] = topics[id];
     trigger.focus({ preventScroll: true });
-    window.openReader({ label, english, items: content(id), index: Number(trigger.dataset.index || 0) });
+    const items = { cases: casePhotos, caseTexts, guide: preview.guide }[id] || content(id);
+    window.openReader({ label, english, items, gallery: id === 'cases', index: Number(trigger.dataset.index || 0) });
   });
 
   const photos = content('space');
@@ -147,6 +152,31 @@
   one('.about-copy .prose').textContent = intro.description || intro.subtitle || '';
 
   const arrow = one('.explore .icon');
+  const track = one('.case-track');
+  track.hidden = !casePhotos.length;
+  one('.case-note').hidden = Boolean(data.cases.length);
+  casePhotos.forEach((item, index) => {
+    const button = readButton(add(track, 'li'), 'cases', index, 'case-photo');
+    button.setAttribute('aria-label', '放大照片，' + item.title);
+    const frame = add(button, 'span', '', 'case-frame');
+    const image = add(frame, 'img');
+    image.loading = 'lazy';
+    image.draggable = false;
+    image.alt = item.alt || item.title;
+    image.src = item.image;
+    const zoom = arrow.cloneNode(true);
+    one('use', zoom).setAttribute('href', '#enlarge');
+    frame.append(zoom);
+    const title = add(button, 'span', '', 'case-title');
+    add(title, 'small', pad(index + 1));
+    add(title, 'span', item.title);
+  });
+  caseTexts.forEach((item, index) => {
+    const button = readButton(one('.case-details'), 'caseTexts', index, 'article-row');
+    add(button, 'small', pad(index + 1));
+    add(button, 'span', item.title);
+    button.append(arrow.cloneNode(true));
+  });
   const portrait = data.doctors.find(item => item.image);
   if (portrait) {
     const photo = one('.care-photo img');
