@@ -1,0 +1,12 @@
+.DS_Store
+._*
+.env
+.env.*
+*.zip
+*.log
+node_modules/
+coverage/
+.ru-materials-*/
+
+# Source material stays local. Only approved site output is tracked.
+/如初本然 官網製作素材包/

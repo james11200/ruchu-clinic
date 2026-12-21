@@ -1,0 +1,12 @@
+{
+  "name": "ruchu-clinic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/materials.mjs",
+    "start": "node scripts/preview.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
