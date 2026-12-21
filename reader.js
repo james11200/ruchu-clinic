@@ -22,6 +22,7 @@
   const english = element(header, 'span', 'english');
   english.lang = 'en';
   const label = element(header, 'span', 'label');
+  const zoom = button(header, 'zoom', '放大照片', () => setZoom(!zoomed));
   const close = button(header, 'close', '關閉', () => dialog.close());
   close.autofocus = true;
 
@@ -48,17 +49,77 @@
   let items = [];
   let current = 0;
   let opener;
+  let gallery = false;
+  let zoomed = false;
+  let drag;
+
+  function setZoom(active) {
+    zoomed = active;
+    zoom.setAttribute('aria-pressed', String(active));
+    zoom.setAttribute('aria-label', active ? '還原照片大小' : '放大照片至兩倍');
+    zoom.textContent = active ? '1×' : '2×';
+    media.classList.toggle('is-zoomed', active);
+    if (active) {
+      media.scrollLeft = (media.scrollWidth - media.clientWidth) / 2;
+      media.scrollTop = (media.scrollHeight - media.clientHeight) / 2;
+    }
+  }
+
+  // At 1× allow vertical scrolling. At 2× the native scroll area pans on touch.
+  media.addEventListener('pointerdown', event => {
+    drag = null;
+    if (!gallery || zoom.hidden || !event.isPrimary || event.button !== 0) return;
+    media.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      left: media.scrollLeft, top: media.scrollTop, moved: false };
+  });
+  media.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 7) drag.moved = true;
+    if (zoomed && event.pointerType === 'mouse' && drag.moved) {
+      media.scrollLeft = drag.left - dx;
+      media.scrollTop = drag.top - dy;
+    }
+  });
+  media.addEventListener('pointercancel', () => { drag = null; });
+  media.addEventListener('pointerup', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 8) setZoom(!zoomed);
+    else if (!zoomed && items.length > 1 && Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.3)) {
+      step(dx < 0 ? 1 : -1);
+    }
+    drag = null;
+  });
 
   function render() {
     const item = items[current];
-    const photo = item.image && !item.description && !item.body;
+    const photo = !gallery && item.image && !item.description && !item.body;
+    dialog.classList.toggle('reader-gallery', gallery && Boolean(item.image));
     dialog.classList.toggle('reader-photo', Boolean(photo));
-    dialog.classList.toggle('reader-split', Boolean(item.image && !photo));
+    dialog.classList.toggle('reader-split', Boolean(!gallery && item.image && !photo));
+    drag = null;
+    zoom.hidden = true;
+    setZoom(false);
     media.replaceChildren();
     media.hidden = !item.image;
     if (item.image) {
       const image = element(media, 'img', 'image');
       image.alt = item.alt || item.title;
+      if (gallery) {
+        image.draggable = false;
+        image.onload = () => {
+          if (!image.isConnected) return;
+          dialog.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+          zoom.hidden = false;
+        };
+        image.onerror = () => {
+          if (image.isConnected) media.textContent = '暫時無法顯示這張照片。';
+        };
+      }
       image.src = item.image;
     }
     title.textContent = item.title;
@@ -79,7 +140,7 @@
   }
 
   function step(delta) {
-    if (document.activeElement === link) scroll.focus({ preventScroll: true });
+    if (document.activeElement === link || document.activeElement === zoom) scroll.focus({ preventScroll: true });
     current = (current + delta + items.length) % items.length;
     render();
   }
@@ -113,6 +174,7 @@
   window.openReader = options => {
     if (!Array.isArray(options?.items) || !options.items.length) return;
     items = options.items;
+    gallery = Boolean(options.gallery);
     const index = options.index;
     current = Number.isInteger(index) && index >= 0 && index < items.length ? index : 0;
     english.textContent = options.english || '';

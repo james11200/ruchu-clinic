@@ -174,6 +174,53 @@
 .reader-photo .reader-copy { padding-block: 1.2rem; text-align: center; }
 .reader-photo .reader-title { font-size: 1.25rem; }
 
+.reader-gallery {
+  --reader-gutter: 22px;
+  --limit: max(140px, 94vh - 190px);
+  --limit: max(140px, 94dvh - 190px);
+  width: clamp(24rem, var(--limit) * var(--ratio, 1), min(94vw, 84rem));
+  max-height: 94vh;
+  max-height: 94dvh;
+}
+.reader-gallery :is(.reader-header, .reader-footer) { padding-block: .35rem; }
+.reader-gallery .reader-zoom {
+  margin-left: auto;
+  font: 400 1rem var(--serif);
+  letter-spacing: .03em;
+}
+.reader-gallery .reader-zoom::before,
+.reader-gallery .reader-zoom::after { content: none; }
+.reader-zoom:not([hidden]) + .reader-close { margin-left: 0; }
+.reader-gallery .reader-media {
+  max-height: var(--limit);
+  background: #ebece4;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-in;
+}
+.reader-gallery .reader-image {
+  width: min(100%, var(--limit) * var(--ratio, 1));
+  margin: auto;
+  max-height: var(--limit);
+}
+.reader-gallery .is-zoomed {
+  overflow: auto;
+  touch-action: manipulation;
+  cursor: grab;
+}
+.reader-gallery .is-zoomed:active { cursor: grabbing; }
+.reader-gallery .is-zoomed .reader-image {
+  width: min(200%, var(--limit) * var(--ratio) * 2);
+  max-width: none;
+  max-height: none;
+}
+.reader-gallery .reader-copy { max-width: 50rem; margin: auto; padding-block: .65rem; }
+.reader-gallery .reader-title { font-size: 1.25rem; text-align: center; }
+.reader-gallery .reader-subtitle { text-align: center; margin-top: .25rem; line-height: 1.45; }
+
 @media (min-width: 850px) {
   .reader-split { width: min(68rem, 92vw); }
   .reader-split .reader-scroll {
@@ -199,6 +246,10 @@
   .reader-english { font-size: .63rem; letter-spacing: .14em; }
   .reader-label { font-size: .8rem; }
   .reader-copy { padding-block: 1.5rem; }
+  .reader-gallery .reader-media {
+    --limit: max(130px, 100vh - 224px);
+    --limit: max(130px, 100dvh - 224px);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

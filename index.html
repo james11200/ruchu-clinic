@@ -15,6 +15,7 @@
   <script defer src="reader.js"></script>
   <script defer src="consultation.js"></script>
   <script defer src="main.js"></script>
+  <script defer src="case-gallery.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,6 +23,7 @@
     <symbol id="external" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M2 2l20 20M2 22 22 2"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
   </svg>
   <a class="skip" href="#main">跳至主要內容</a>
   <div class="opening" aria-hidden="true">
@@ -38,7 +40,8 @@
       <a href="#about">關於如初</a>
       <a href="#doctors">醫師團隊</a>
       <a href="#devices">儀器介紹</a>
-      <a href="#cases">美麗見證</a>
+      <a href="#cases">治療案例</a>
+      <a href="#stories">美麗見證</a>
       <a href="#journal">衛教專欄</a>
     </nav>
     <div class="mast-actions">
@@ -116,18 +119,29 @@
       </div>
     </section>
 
-    <div class="voices">
+    <section id="cases" class="cases" data-section="cases" aria-labelledby="cases-title">
       <div class="wrap">
-        <section id="cases" data-section="cases">
-          <p lang="en">Treatment Cases</p><h2>治療案例</h2>
-          <button class="circle" aria-label="閱讀治療案例" data-read="cases" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </section>
-        <section id="stories" data-section="stories">
-          <p lang="en">Ruchu Stories</p><h2>美麗如初見證</h2>
-          <button class="circle" aria-label="閱讀美麗如初見證" data-read="stories" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </section>
+        <p class="eyebrow" lang="en">Treatment Cases</p>
+        <div class="case-head">
+          <h2 id="cases-title">治療案例</h2>
+          <div class="case-controls" hidden>
+            <span class="case-position" aria-live="polite" aria-atomic="true"></span>
+            <span class="case-meter" aria-hidden="true"><i></i></span>
+            <button class="circle case-prev" aria-label="上一張案例照片" aria-controls="case-track"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="circle case-next" aria-label="下一張案例照片" aria-controls="case-track"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <p class="case-note" hidden>以下為 AI 情境示意，非實際治療案例。</p>
+        <ul class="case-track" id="case-track" aria-label="案例照片，可左右滑動或使用方向鍵" tabindex="0"></ul>
+        <div class="case-details"></div>
+        <button class="case-guide" data-read="guide" aria-haspopup="dialog">如何閱讀案例照片<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
-    </div>
+    </section>
+
+    <section id="stories" class="voices" data-section="stories">
+      <p lang="en">Ruchu Stories</p><h2>美麗如初見證</h2>
+      <button class="circle" aria-label="閱讀美麗如初見證" data-read="stories" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
 
     <section id="journal" class="journal section-pad" data-section="journal">
       <div class="wrap">
