@@ -65,6 +65,8 @@
   outline: none;
 }
 
+.consult-intro { margin-bottom: 12px; line-height: 1.85; text-wrap: pretty; }
+
 #consult-note,
 .consult-status,
 .consult-panel legend span {

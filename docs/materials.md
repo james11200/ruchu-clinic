@@ -41,9 +41,9 @@
 {
   "items": [
     {
-      "title": "美，回歸本然",
-      "subtitle": "RUCHU AESTHETIC CLINIC",
-      "description": "從傾聽開始，珍視你原有的輪廓與神采。",
+      "title": "美麗如初",
+      "subtitle": "THE TRUTH CLINIC",
+      "description": "回到由你自己定義的美。",
       "image": "首頁主圖.webp"
     }
   ]

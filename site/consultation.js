@@ -13,6 +13,7 @@
       </button>
       <p class="consult-kicker" lang="en">Consultation</p>
       <h2 id="consult-title" tabindex="-1" autofocus>預約諮詢</h2>
+      <p class="consult-intro">你不需要先決定要做什麼療程。<br>帶著你的疑問來，讓我們一起了解什麼適合你，什麼可以不做。</p>
       <p id="consult-note">線上預約尚未開放。您可以先整理想問的問題，複製後留存。</p>
       <fieldset>
         <legend>想了解的項目<span>可複選</span></legend>

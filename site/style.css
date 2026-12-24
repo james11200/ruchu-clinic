@@ -298,6 +298,7 @@ h1 {
 .caption { display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: .14em; margin-top: 14px; }
 .photo-count { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
 .about-copy { max-width: 440px; }
+.prose, .hero-lead { text-wrap: pretty; }
 .about-intro { font: 400 clamp(21px, 1.72vw, 32px)/1.7 var(--serif); letter-spacing: .08em; margin: 32px auto 17px; }
 .prose, .chapter-body, .visit-items, .link-items { line-height: 2.15; color: var(--body); font-size: 15px; letter-spacing: .07em; white-space: pre-line; }
 .text-link { margin-top: 30px; gap: 32px; color: var(--ink); }
@@ -440,6 +441,7 @@ h1 {
 .article-row .icon { width: 25px; transition: transform .35s; }
 
 /* Visit and contact */
+.signature { font: italic clamp(24px, 2.5vw, 40px)/1.4 var(--serif); margin-bottom: 28px; }
 footer { background: #5d755a; color: var(--white); padding: clamp(68px, 6vw, 120px) 0 0; }
 .contact { display: grid; grid-template-columns: 1fr 1.1fr .75fr; gap: 6vw; padding-bottom: 68px; }
 .contact .book { display: flex; margin-top: 28px; }
