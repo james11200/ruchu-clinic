@@ -79,7 +79,7 @@
     pictures.forEach((img, i) => img.classList.toggle('active', i === current));
     hero.classList.toggle('light', slide.image === 'assets/interior.webp');
     const eyebrow = one('.eyebrow', hero);
-    eyebrow.textContent = slide.subtitle || 'RUCHU AESTHETIC CLINIC';
+    eyebrow.textContent = slide.subtitle || 'THE TRUTH CLINIC';
     eyebrow.lang = slide.subtitle ? 'zh-Hant-TW' : 'en';
     one('h1').textContent = slide.title;
     one('.hero-lead').textContent = slide.description || '';
@@ -113,7 +113,7 @@
   const casePhotos = content('cases').filter(item => item.image);
   const caseTexts = data.cases.filter(item => !item.image);
   const topics = {
-    about: ['品牌理念', 'About Ruchu'],
+    about: ['品牌理念', 'About The Truth Clinic'],
     space: ['診所空間', 'Our Space'],
     doctors: ['醫師團隊', 'Doctors'],
     devices: ['儀器介紹', 'Technology'],
@@ -121,7 +121,7 @@
     cases: ['治療案例', 'Cases'],
     caseTexts: ['治療案例', 'Cases'],
     guide: ['閱讀指南', 'Guide'],
-    stories: ['美麗如初見證', 'Stories'],
+    stories: ['美麗如初見證', 'True Stories'],
     journal: ['衛教專欄', 'Journal'],
     visit: ['地址與交通', 'Visit']
   };
@@ -147,7 +147,7 @@
   one('.photo img').alt = photos[0].alt || photos[0].title;
   one('.photo-count').textContent = pad(photos.length) + (photos.length === 1 ? ' photo' : ' photos');
   if (!data.space.length) one('.caption span').textContent = '診所空間示意';
-  const intro = content('about')[0];
+  const intro = data.about[0] || preview.aboutIntro;
   one('.about-intro').textContent = intro.title;
   one('.about-copy .prose').textContent = intro.description || intro.subtitle || '';
 
