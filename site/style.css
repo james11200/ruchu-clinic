@@ -441,7 +441,9 @@ h1 {
 .article-row .icon { width: 25px; transition: transform .35s; }
 
 /* Visit and contact */
-.signature { font: italic clamp(24px, 2.5vw, 40px)/1.4 var(--serif); margin-bottom: 28px; }
+.signature { text-align: center; padding: 12px 0 clamp(56px, 6vw, 96px); font-family: var(--serif); }
+.signature p[lang="en"] { font-size: clamp(28px, 4vw, 64px); font-style: italic; line-height: 1.16; }
+.signature p + p { margin-top: 22px; font-size: clamp(14px, 1.2vw, 18px); letter-spacing: .16em; }
 footer { background: #5d755a; color: var(--white); padding: clamp(68px, 6vw, 120px) 0 0; }
 .contact { display: grid; grid-template-columns: 1fr 1.1fr .75fr; gap: 6vw; padding-bottom: 68px; }
 .contact .book { display: flex; margin-top: 28px; }
