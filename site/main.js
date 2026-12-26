@@ -15,6 +15,37 @@
     return el;
   }
 
+  if (!document.documentElement.hasAttribute('data-show-drafts')) {
+    for (const section of all('[data-requires-material]')) {
+      if (data[section.dataset.section].length) continue;
+      section.hidden = true;
+      for (const link of all('nav a[href="#' + section.id + '"]')) link.hidden = true;
+    }
+  }
+
+  if (!one('.chapter-list section:not([hidden])')) {
+    one('#expertise-title').textContent = '專業理念';
+  }
+
+  const filters = one('.filters');
+  const treatments = all('[data-topics]');
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const selected = event.target.closest('[data-filter]');
+    if (!selected) return;
+    const topic = selected.dataset.filter;
+    for (const button of filters.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+    let count = 0;
+    for (const row of treatments) {
+      row.hidden = topic !== 'all' && !row.dataset.topics.split(' ').includes(topic);
+      if (row.hidden) row.open = false;
+      else count++;
+    }
+    one('.filter-count').textContent = '共 ' + count + ' 項';
+  });
+
   const mast = one('.mast');
   const menu = one('#menu');
   const logo = one('.brand');

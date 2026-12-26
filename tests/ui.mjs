@@ -1,6 +1,6 @@
 // Optional browser checks. Use a disposable copy so these never touch real manifests or photos.
 import assert from 'node:assert/strict';
-import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
@@ -186,6 +186,37 @@ async function checkPreview(width, height) {
   console.log('✓ ' + width + ' × ' + height + ' 首頁、選單、章節、閱讀器、預約與焦點');
 }
 
+async function checkGuide(width, height) {
+  const page = await openPage(width, height, '#treatments');
+  assert.equal(await page.locator('[data-requires-material]:visible').count(), 0);
+  for (const href of await page.locator('nav a:not([hidden])').evaluateAll(links => links.map(a => a.hash))) {
+    assert.ok(await page.locator(href).isVisible(), href);
+  }
+  for (const [topic,count] of Object.entries({volume:1, lines:2, texture:1, all:3})) {
+    await page.locator('[data-filter="' + topic + '"]').click();
+    assert.equal(await page.locator('[data-topics]:visible').count(), count);
+    assert.equal(await page.locator('[aria-pressed=true]').count(), 1);
+  }
+  for (const item of await page.locator('[data-topics]').all()) {
+    await item.locator('summary').click();
+    await item.locator('button').click();
+    const message = page.locator('#consult-message');
+    assert.ok((await message.inputValue()).includes(await item.locator('.question').innerText()));
+    await page.keyboard.press('Escape');
+    await item.locator('summary').click();
+  }
+  await page.locator('#first-visit button').click();
+  assert.doesNotMatch(await page.locator('#consult-message').inputValue(), /關於/);
+  await page.keyboard.press('Escape');
+  for (const faq of await page.locator('#faq details').all()) {
+    await faq.locator('summary').click();
+    assert.ok(await faq.locator('p').isVisible());
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.close();
+  console.log('✓ ' + width + ' 療程篩選、問題帶入、初診、FAQ 與區塊隱藏');
+}
+
 async function checkImport() {
   const folders = {
     logo: 'Logo', hero: '情境美照', about: '診所成立宗旨', space: '診所意境照',
@@ -233,8 +264,13 @@ try {
   await cp(src, copy, {recursive:true, filter:path => !['media','materials.js'].includes(basename(path))});
   await buildMaterials(root);
   browser = await chromium.launch({channel:'chrome', headless:true});
+  await Promise.all([checkGuide(390,844), checkGuide(1440,900), checkGuide(320,570)]);
+  const index = join(copy, 'index.html');
+  const html = await readFile(index, 'utf8');
+  await writeFile(index, html.replace('<html ', '<html data-show-drafts '));
   await Promise.all([[1440,900],[1280,720],[1024,768],[820,1100],[650,480],[390,844],[375,667],[320,570]]
     .map(([width, height]) => checkPreview(width, height)));
+  await writeFile(index, html);
   await checkImport();
   assert.deepEqual(errors, []);
 } finally {

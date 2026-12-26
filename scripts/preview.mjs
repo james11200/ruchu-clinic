@@ -9,6 +9,7 @@ import { buildMaterials } from './materials.mjs';
 if (existsSync(new URL('../如初本然 官網製作素材包/', import.meta.url))) await buildMaterials();
 const site = await realpath(fileURLToPath(new URL('../site/', import.meta.url)));
 const types = {
+  '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.avif': 'image/avif',
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',

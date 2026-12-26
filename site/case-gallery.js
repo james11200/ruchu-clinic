@@ -5,7 +5,7 @@
     const section = document.getElementById('cases');
     const track = section?.querySelector('.case-track');
     const controls = section?.querySelector('.case-controls');
-    if (!track || !controls) return;
+    if (section?.hidden || !track || !controls) return;
 
     const cards = [...track.children];
     if (cards.length < 2) {
