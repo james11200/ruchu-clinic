@@ -180,7 +180,7 @@
 }
 
 @media (max-width: 390px) {
-  #consult-message { height: calc(4 * 1.6em + 28px); }
+  #consult-message { min-height: calc(4 * 1.6em + 28px); }
 }
 
 @media (max-width: 335px) {

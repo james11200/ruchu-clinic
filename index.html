@@ -4,7 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#637b5f">
-  <meta name="description" content="從如初本然的理念與空間，認識醫師團隊、儀器與微整衛教，為第一次諮詢做好準備。">
+  <meta name="description" content="認識如初本然 The Truth Clinic 的自然美學理念。從輪廓、細紋與膚質了解常見療程，查看初診流程、常見問題，整理想和醫師討論的事。">
+  <link rel="canonical" href="https://james11200.github.io/ruchu-clinic/">
+  <meta property="og:site_name" content="如初本然 The Truth Clinic">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://james11200.github.io/ruchu-clinic/">
+  <meta property="og:title" content="如初本然｜The Truth Clinic">
+  <meta property="og:description" content="青春的真諦，美麗的本源。從你想保留的特色開始，認識常見療程與初診流程。">
+  <meta property="og:image" content="https://james11200.github.io/ruchu-clinic/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="如初本然 The Truth Clinic，人物為情境示意">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"如初本然","alternateName":"The Truth Clinic","inLanguage":"zh-Hant-TW","url":"https://james11200.github.io/ruchu-clinic/"}
+  </script>
   <title>如初本然｜The Truth Clinic</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -38,11 +53,11 @@
     </a>
     <nav class="main-nav" aria-label="主要導覽">
       <a href="#about">關於如初</a>
-      <a href="#doctors">醫師團隊</a>
-      <a href="#devices">儀器介紹</a>
+      <a href="#treatments">療程介紹</a>
       <a href="#cases">治療案例</a>
-      <a href="#stories">美麗見證</a>
       <a href="#journal">衛教專欄</a>
+      <a href="#first-visit">初診流程</a>
+      <a href="#faq">常見問題</a>
     </nav>
     <div class="mast-actions">
       <button class="pill book" data-consult aria-haspopup="dialog">預約諮詢<svg class="icon" aria-hidden="true"><use href="#external"/></svg></button>
@@ -56,9 +71,9 @@
     </div>
     <nav aria-label="完整導覽">
       <div><p lang="en">About</p><a href="#about">關於如初</a><a href="#space">診所空間</a></div>
-      <div><p lang="en">Expertise</p><a href="#doctors">醫師團隊</a><a href="#devices">儀器介紹</a><a href="#certificates">診所證書</a></div>
+      <div><p lang="en">Expertise</p><a href="#expertise">專業理念</a><a href="#treatments">療程介紹</a><a href="#doctors">醫師團隊</a><a href="#devices">儀器介紹</a><a href="#certificates">診所證書</a></div>
       <div><p lang="en">Stories</p><a href="#cases">治療案例</a><a href="#stories">美麗如初見證</a><a href="#journal">衛教專欄</a></div>
-      <div><p lang="en">Connect</p><a href="#visit">地址與交通</a><a href="#links">官方連結</a></div>
+      <div><p lang="en">Connect</p><a href="#first-visit">初診流程</a><a href="#faq">常見問題</a><a href="#visit">地址與交通</a><a href="#links">官方連結</a></div>
     </nav>
   </dialog>
   <main id="main">
@@ -104,7 +119,7 @@
       </div>
     </section>
 
-    <section class="expertise section-pad" aria-labelledby="expertise-title">
+    <section id="expertise" class="expertise section-pad" aria-labelledby="expertise-title">
       <div class="wrap split">
         <div class="expertise-copy">
           <p class="eyebrow" lang="en">Expertise</p>
@@ -112,16 +127,55 @@
           <p class="about-intro">從理解老化的原理開始。</p>
           <p class="prose">你在意的是笑起來的細紋，還是側臉輪廓的變化？我們從肌膚與深層組織隨年齡產生的變化，分析背後的原因，再和你討論是否需要治療，以及如何保留自然的表情與輪廓。</p>
           <div class="chapter-list">
-            <section id="doctors" data-section="doctors"><h3><button class="chapter" aria-expanded="false" aria-controls="doctors-body">醫師團隊<small lang="en">Doctors</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="doctors-body" class="chapter-body" hidden></div></section>
-            <section id="devices" data-section="devices"><h3><button class="chapter" aria-expanded="false" aria-controls="devices-body">儀器介紹<small lang="en">Technology</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="devices-body" class="chapter-body" hidden></div></section>
-            <section id="certificates" data-section="certificates"><h3><button class="chapter" aria-expanded="false" aria-controls="certificates-body">診所證書<small lang="en">Credentials</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="certificates-body" class="chapter-body" hidden></div></section>
+            <section id="doctors" data-section="doctors" data-requires-material><h3><button class="chapter" aria-expanded="false" aria-controls="doctors-body">醫師團隊<small lang="en">Doctors</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="doctors-body" class="chapter-body" hidden></div></section>
+            <section id="devices" data-section="devices" data-requires-material><h3><button class="chapter" aria-expanded="false" aria-controls="devices-body">儀器介紹<small lang="en">Technology</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="devices-body" class="chapter-body" hidden></div></section>
+            <section id="certificates" data-section="certificates" data-requires-material><h3><button class="chapter" aria-expanded="false" aria-controls="certificates-body">診所證書<small lang="en">Credentials</small><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3><div id="certificates-body" class="chapter-body" hidden></div></section>
           </div>
         </div>
         <div class="care-photo"><img src="assets/care.webp" alt="諮詢時書寫筆記的情境示意" loading="lazy"></div>
       </div>
     </section>
 
-    <section id="cases" class="cases" data-section="cases" aria-labelledby="cases-title">
+    <section id="treatments" class="wrap section-pad guide-grid" aria-labelledby="treatments-title">
+      <div>
+        <p class="eyebrow" lang="en">Treatment Guide</p>
+        <h2 id="treatments-title">療程介紹</h2>
+        <p class="about-intro">你最在意哪個細節？</p>
+        <div hidden class="filters" role="group" aria-label="依在意的細節篩選">
+          <button aria-pressed="true" data-filter="all">全部</button>
+          <button aria-pressed="false" data-filter="volume">輪廓凹陷</button>
+          <button aria-pressed="false" data-filter="lines">細紋與表情</button>
+          <button aria-pressed="false" data-filter="texture">膚質與色澤</button>
+        </div>
+        <p class="guide-note">以下為一般衛教，實際服務項目請向診所確認。是否適合治療，需由醫師個別評估。</p>
+      </div>
+      <div class="guide-list">
+        <p class="filter-count" role="status">共 3 項</p>
+        <details data-topics="volume">
+          <summary>填充注射</summary>
+          <p>透過注射填充材料，調整局部的體積與輪廓。若在意臉頰凹陷或較深的皺褶，可以先請醫師說明成因。</p>
+          <p class="question">我希望保留笑起來的輪廓，有哪些選擇？填充材料的差異和風險是什麼？</p>
+          <button data-consult aria-haspopup="dialog">帶著問題諮詢 →</button>
+          <a href="https://www.aad.org/public/cosmetic/wrinkles/fillers-overview">延伸閱讀 · 美國皮膚科醫學會</a>
+        </details>
+        <details data-topics="lines">
+          <summary>肉毒桿菌素注射</summary>
+          <p>藉由暫時減少特定肌肉的收縮，改善部分表情紋。可以先觀察紋路在皺眉、微笑和放鬆時的差異。</p>
+          <p class="question">我在意的紋路和表情有關嗎？治療可能如何影響我的表情？</p>
+          <button data-consult aria-haspopup="dialog">帶著問題諮詢 →</button>
+          <a href="https://www.aad.org/public/cosmetic/wrinkles/botulinum-toxin-overview">延伸閱讀 · 美國皮膚科醫學會</a>
+        </details>
+        <details data-topics="texture lines">
+          <summary>雷射換膚</summary>
+          <p>雷射換膚利用光能作用於皮膚，可與醫師討論膚質、色斑及細紋等問題。不同方式的恢復時間也有差異。</p>
+          <p class="question">以我的膚色和膚況，雷射換膚有哪些風險？需要預留多久恢復？</p>
+          <button data-consult aria-haspopup="dialog">帶著問題諮詢 →</button>
+          <a href="https://www.plasticsurgery.org/cosmetic-procedures/laser-skin-resurfacing">延伸閱讀 · 美國整形外科醫學會</a>
+        </details>
+      </div>
+    </section>
+
+    <section id="cases" class="cases" data-section="cases" data-requires-material aria-labelledby="cases-title">
       <div class="wrap">
         <p class="eyebrow" lang="en">Treatment Cases</p>
         <div class="case-head">
@@ -140,7 +194,7 @@
       </div>
     </section>
 
-    <section id="stories" class="voices" data-section="stories">
+    <section id="stories" class="voices" data-section="stories" data-requires-material>
       <p lang="en">True Stories</p><h2>美麗如初見證</h2>
       <button class="circle" aria-label="閱讀美麗如初見證" data-read="stories" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </section>
@@ -154,6 +208,27 @@
         <div class="articles"></div>
       </div>
     </section>
+    <section id="first-visit" class="section-pad first-visit" aria-labelledby="first-title">
+      <div class="wrap">
+        <p class="eyebrow" lang="en">First Visit</p>
+        <h2 id="first-title">初診流程</h2>
+        <ol>
+          <li><h3>整理想問的事</h3><p>記下最在意的變化，也想一想，哪些表情和輪廓是你想保留的。</p></li>
+          <li><h3>聯絡與確認</h3><p>透過診所公布的預約管道確認時段、費用與地點。收到診所確認後，再安排來訪。</p></li>
+          <li><h3>和醫師討論</h3><p>說明過往療程、用藥與過敏史。了解選擇、限制、風險與恢復時間後，再決定下一步。</p></li>
+        </ol>
+        <button class="text-link" data-consult aria-haspopup="dialog">整理諮詢問題 →</button>
+      </div>
+    </section>
+    <section id="faq" class="wrap section-pad guide-grid" aria-labelledby="faq-title">
+      <div><p class="eyebrow" lang="en">FAQ</p><h2 id="faq-title">常見問題</h2></div>
+      <div class="guide-list">
+        <details><summary>第一次來，需要先選好療程嗎？</summary><p>不用。可以從生活中注意到的變化談起，例如哪個角度、哪種表情讓你特別在意。也可以先看<a href="#treatments">療程介紹</a>。</p></details>
+        <details><summary>如何確認費用？</summary><p>預約前可先詢問諮詢費。討論療程時，請確認計價單位、次數、總費用，以及是否另計回診或照護費用。</p></details>
+        <details><summary>複製詢問內容就完成預約了嗎？</summary><p>還沒有。複製只會把文字存到你的剪貼簿，網站不會送出資料。預約需透過官方管道聯絡，並由診所確認時段。</p><button data-consult aria-haspopup="dialog">查看諮詢方式 →</button></details>
+        <details><summary>有重要活動，該怎麼安排時間？</summary><p>諮詢時可以先告訴醫師活動日期，詢問可能的恢復過程、回診安排，以及是否適合等到活動後再考慮。</p></details>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -163,11 +238,11 @@
           <a href="#hero" class="brand" aria-label="如初本然首頁"></a>
           <button class="pill book" data-consult aria-haspopup="dialog">預約諮詢<svg class="icon" aria-hidden="true"><use href="#external"/></svg></button>
         </div>
-        <section id="visit" data-section="visit">
+        <section id="visit" data-section="visit" data-requires-material>
           <h2>地址與交通<small lang="en">Visit</small></h2>
           <div class="visit-items"></div>
         </section>
-        <section id="links" data-section="links">
+        <section id="links" data-section="links" data-requires-material>
           <h2>官方連結<small lang="en">Connect</small></h2>
           <div class="link-items"></div>
         </section>

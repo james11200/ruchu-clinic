@@ -59,11 +59,25 @@
     dialog.querySelector('#consult-note').textContent = '可直接透過下方管道預約，或先勾選項目，複製想詢問的內容。';
   }
 
+  if (link.hidden) {
+    dialog.querySelector('#consult-title').textContent = '諮詢準備';
+    for (const button of document.querySelectorAll('.book')) {
+      button.firstChild.textContent = '諮詢準備';
+    }
+  }
+
+  let treatment;
   function updateMessage() {
     const topics = Array.from(dialog.querySelectorAll('input:checked'), input => input.value);
     message.value = topics.length
       ? `您好，我想預約如初本然的初次諮詢，也想了解${topics.join('、')}，謝謝您。`
       : '您好，我想預約如初本然的初次諮詢，請問該如何安排？';
+    if (treatment) {
+      const name = treatment.querySelector('summary').textContent;
+      const question = treatment.querySelector('.question').textContent;
+      message.value += '\n關於' + name + '，' + question;
+    }
+    message.rows = treatment ? 6 : 3;
     status.textContent = '';
   }
   dialog.addEventListener('change', updateMessage);
@@ -73,7 +87,7 @@
     const text = message.value;
     try {
       await navigator.clipboard.writeText(text);
-      if (message.value === text) status.textContent = '已複製詢問內容。';
+      if (message.value === text) status.textContent = '已複製，尚未送出預約。';
     } catch {
       if (!dialog.open || message.value !== text) return;
       message.focus();
@@ -89,8 +103,10 @@
     if (!trigger || dialog.open) return;
     event.preventDefault();
     opener = trigger;
-    status.textContent = '';
+    treatment = trigger.closest('[data-topics]');
+    updateMessage();
     dialog.showModal();
+    dialog.scrollTop = 0;
   });
   dialog.querySelector('.consult-close').addEventListener('click', () => dialog.close());
   let onBackdrop = false;
